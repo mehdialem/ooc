@@ -22,5 +22,5 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Local, not for sharing (e.g. the copyrighted paper PDF)
+# Local
 .hidden/

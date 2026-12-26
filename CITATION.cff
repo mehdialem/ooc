@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper it implements, given under preferred-citation."
+title: "ooc: optical orthogonal codes by multiplicative partitioning"
+type: software
+authors:
+  - family-names: Alem
+    given-names: Mehdi
+version: 0.1.0
+date-released: 2026-12-26
+license: MIT
+preferred-citation:
+  type: article
+  title: "Spectral Classification and Multiplicative Partitioning of Constant-Weight Sequences Based on Circulant Matrix Representation of Optical Orthogonal Codes"
+  authors:
+    - family-names: Alem-Karladani
+      given-names: Mohammad M.
+    - family-names: Salehi
+      given-names: Jawad A.
+  journal: "IEEE Transactions on Information Theory"
+  volume: 56
+  issue: 9
+  start: 4659
+  end: 4667
+  year: 2010
+  month: 9
+  doi: 10.1109/TIT.2010.2054570

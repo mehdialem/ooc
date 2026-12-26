@@ -107,6 +107,38 @@ More scripts are in [examples/](examples/).
 
 These and other checks are in the test suite (`pytest`).
 
+## Citation
+
+If you use this package in your research, please cite the paper it
+implements:
+
+> M. M. Alem-Karladani and J. A. Salehi, "Spectral Classification and
+> Multiplicative Partitioning of Constant-Weight Sequences Based on Circulant
+> Matrix Representation of Optical Orthogonal Codes," *IEEE Transactions on
+> Information Theory*, vol. 56, no. 9, pp. 4659–4667, Sep. 2010.
+> doi:[10.1109/TIT.2010.2054570](https://doi.org/10.1109/TIT.2010.2054570)
+
+BibTeX:
+
+```bibtex
+@article{AlemKarladani2010Spectral,
+  author  = {Alem-Karladani, Mohammad M. and Salehi, Jawad A.},
+  title   = {Spectral Classification and Multiplicative Partitioning of
+             Constant-Weight Sequences Based on Circulant Matrix
+             Representation of Optical Orthogonal Codes},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {56},
+  number  = {9},
+  pages   = {4659--4667},
+  year    = {2010},
+  month   = sep,
+  doi     = {10.1109/TIT.2010.2054570}
+}
+```
+
+The same information is in [CITATION.cff](CITATION.cff), so GitHub's
+"Cite this repository" button gives this reference.
+
 ## Versioning
 
 The project follows [Semantic Versioning](https://semver.org/). The version
