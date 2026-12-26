@@ -4,12 +4,12 @@ Runs the whole pipeline (partition, autocorrelation filter, cross-correlation
 table, maximum clique search) and prints the resulting code.
 
 Usage:
-    python examples/construct.py N W LAMBDA_A LAMBDA_C [--time-limit SECONDS] [--binary]
+    python examples/construct_ooc.py N W LAMBDA_A LAMBDA_C [--time-limit SECONDS] [--binary]
 
 Examples:
-    python examples/construct.py 19 5 2 2
-    python examples/construct.py 16 4 1 2 --binary
-    python examples/construct.py 31 5 2 2 --time-limit 60
+    python examples/construct_ooc.py 19 5 2 2
+    python examples/construct_ooc.py 16 4 1 2 --binary
+    python examples/construct_ooc.py 31 5 2 2 --time-limit 60
 """
 
 import argparse
@@ -49,9 +49,7 @@ def main() -> None:
         parser.error(str(e))
     elapsed = time.perf_counter() - start
 
-    print()
     print(ooc)
-    print()
     print(f"Size:                      {ooc.size}")
     print(f"Johnson bound:             {ooc.johnson_bound}")
     if ooc.proven_optimal:
