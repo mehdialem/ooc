@@ -1,0 +1,33 @@
+[project]
+name = "ooc"
+version = "0.1.0"
+description = "Spectral classification and multiplicative partitioning of constant-weight sequences for optical orthogonal code design"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mehdi Alem" }]
+requires-python = ">=3.11"
+dependencies = ["numpy"]
+keywords = ["optical orthogonal codes", "OOC", "OCDMA", "constant-weight sequences", "maximum clique"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+plot = ["matplotlib"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+pythonpath = ["src"]
+addopts = "--doctest-modules"
