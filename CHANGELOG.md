@@ -1,16 +1,10 @@
-# Changelog
+# OOC Changelog
 
-All notable changes to this project are documented in this file.
-
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [Unreleased]
+All notable changes to this project are documented in this file. The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.1.0]
 
-### Added
-
+- Initial release.
 - `SequenceSpace`: the reference set $S_{n,w}$ of (0,1)-sequences of length $n$,
   weight $w$ and first chip 1, with ranking and binary conversion.
 - `MultiplicativePartition`: the multiplicative group action of $\mathbb Z_n^{\ast}$ on
@@ -30,6 +24,3 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `construct_ooc`) using the multiplicative symmetry, the Johnson bound and an
   optional time limit, returning an `OOC` object that verifies itself.
 - Plots of the graph in `ooc.viz` (optional, needs matplotlib).
-
-[Unreleased]: https://github.com/mehdialem/ooc/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/mehdialem/ooc/releases/tag/v0.1.0

@@ -18,6 +18,13 @@ from math import cos, pi, sin
 from ooc.graph import CompatibilityGraph, _bits
 
 
+def _parameters(g: CompatibilityGraph) -> str:
+    """The code parameters for a plot title; lambda_a only if an autocorrelation filter was used."""
+    p = g.table.partition
+    auto = "" if p.lambda_a is None else rf"$\lambda_a={p.lambda_a}$, "
+    return rf"$n={p.n}$, $w={p.w}$, {auto}$\lambda_c={g.lambda_c}$"
+
+
 def _class_layout(g: CompatibilityGraph, gap: float = 0.6):
     """Angles on the unit circle: classes as arcs, separated by gaps of `gap` vertex widths."""
     p = g.table.partition
@@ -102,7 +109,7 @@ def draw_graph(
                   fontsize=8, title="class [representative]", frameon=False)
 
     ax.set_title(
-        f"Compatibility graph (n={p.n}, w={p.w}, lambda_c={g.lambda_c}): "
+        f"Compatibility graph ({_parameters(g)}): "
         f"{g.num_vertices} vertices, {g.num_edges} edges"
     )
     ax.set_aspect("equal")
@@ -145,7 +152,7 @@ def draw_adjacency(
         ax.plot([-0.02 * size], [a], marker=">", color="tab:red", clip_on=False)
 
     ax.set_title(
-        f"Adjacency (n={p.n}, w={p.w}, lambda_c={g.lambda_c}), "
+        f"Adjacency ({_parameters(g)}), "
         f"{len(p.classes)} classes, density {g.density:.3f}"
     )
     ax.set_xlabel("vertex (grouped by class)")
@@ -192,5 +199,5 @@ def draw_class_matrix(g: CompatibilityGraph, ax=None):
     else:
         ax.set_xlabel("class")
         ax.set_ylabel("class")
-    ax.set_title(f"Class compatibility (n={p.n}, w={p.w}, lambda_c={g.lambda_c})")
+    ax.set_title(f"Class compatibility ({_parameters(g)})")
     return ax

@@ -32,3 +32,13 @@ def test_class_compatibility_matches_edges(graph):
         for j, cj in enumerate(p.classes)
     )
     assert round(total) == 2 * graph.num_edges
+
+
+def test_titles_show_parameters(graph):
+    unfiltered = CompatibilityGraph(CrossCorrelationTable(MultiplicativePartition(7, 3)), 1)
+    for draw in (draw_graph, draw_adjacency, draw_class_matrix):
+        title = draw(graph).get_title()
+        assert r"$\lambda_a=1$, $\lambda_c=2$" in title
+        title = draw(unfiltered).get_title()
+        assert r"\lambda_a" not in title and r"$\lambda_c=1$" in title
+    plt.close("all")

@@ -159,7 +159,6 @@ BibTeX:
   number  = {9},
   pages   = {4659--4667},
   year    = {2010},
-  month   = sep,
   doi     = {10.1109/TIT.2010.2054570}
 }
 ```
