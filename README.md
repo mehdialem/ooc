@@ -41,8 +41,8 @@ candidate sequences into multiplicative classes.
 Requires Python 3.11 or later.
 
 ```bash
-git clone https://github.com/OWNER/REPO.git
-cd REPO
+git clone https://github.com/mehdialem/ooc.git
+cd ooc
 pip install .                # or: pip install ".[plot]" for the plots
 ```
 

@@ -1,12 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper it implements, given under preferred-citation."
-title: "ooc: optical orthogonal codes by multiplicative partitioning"
+title: "OOC: Optical Orthogonal Codes by Multiplicative Partitioning"
 type: software
 authors:
   - family-names: Alem
     given-names: Mehdi
-version: 0.1.0
-date-released: 2026-12-26
 license: MIT
 preferred-citation:
   type: article
