@@ -1,4 +1,4 @@
-# ooc: optical orthogonal codes by multiplicative partitioning
+# OOC: Optical Orthogonal Codes by Multiplicative Partitioning
 
 A Python implementation of the method in
 
@@ -8,29 +8,33 @@ A Python implementation of the method in
 > Information Theory*, vol. 56, no. 9, pp. 4659–4667, Sep. 2010.
 > doi:[10.1109/TIT.2010.2054570](https://doi.org/10.1109/TIT.2010.2054570)
 
-It constructs optimal (n, w, λa, λc) optical orthogonal codes (OOCs) by
-exhaustive search. The search is made practical by splitting the space of
+It constructs optimal $(n, w, \lambda_a, \lambda_c)$ optical orthogonal codes
+(OOCs) by exhaustive search. The search is made practical by splitting the space of
 candidate sequences into multiplicative classes.
 
 ## How it works
 
-1. **Search space.** S_{n,w} holds every (0,1)-sequence of length n and
-   weight w that starts with a 1: one representative per cyclic shift class
-   of codewords. It has C(n−1, w−1) members.
-2. **Multiplicative partition.** The units k of Z_n act on S_{n,w} by
-   X ↦ kX mod n. The orbits of this action are the paper's spectral classes.
-   Most classes have φ(n) members.
+1. **Search space.** $S_{n,w}$ holds every (0,1)-sequence of length $n$ and
+   weight $w$ that starts with a 1. Every codeword has a cyclic shift in this
+   set, so nothing is lost by searching only here. It has
+   $\binom{n-1}{w-1}$ members.
+2. **Multiplicative partition.** The units $k$ of $\mathbb Z_n$ act on
+   $S_{n,w}$ by $X \mapsto kX \bmod n$. The orbits of this action are the
+   paper's spectral classes. Most classes have $\varphi(n)$ members.
 3. **Autocorrelation filter.** All members of a class have the same
    autocorrelation values, in a different order (Theorem 3). So one
-   representative per class decides whether the whole class meets λa.
-4. **Cross-correlations.** M(kU, kV) = M(U, V) for the maximum
-   cross-correlation M, so every value reduces to one between a class
-   representative and a class member (Theorems 4 and 5). This needs roughly
-   1/φ(n) of all pairwise computations.
+   representative per class decides whether the whole class meets $\lambda_a$.
+4. **Cross-correlations.** The maximum cross-correlation $M$ satisfies
+
+   $$M(kU, kV) = M(U, V),$$
+
+   so every value reduces to one between a class representative and a class
+   member (Theorems 4 and 5). This needs roughly $1/\varphi(n)$ of all
+   pairwise computations.
 5. **Compatibility graph and maximum clique.** Sequences are joined when
-   M ≤ λc, and an optimal OOC is a maximum clique of this graph. The exact
-   search uses the same multiplicative symmetry and stops early at the
-   Johnson bound.
+   $M \leq \lambda_c$, and an optimal OOC is a maximum clique of this graph.
+   The exact search uses the same multiplicative symmetry and stops early at
+   the Johnson bound.
 
 ## Installation
 
@@ -94,16 +98,40 @@ plt.show()
 
 More scripts are in [examples/](examples/).
 
+## Example: an optimal code on its graph
+
+The figure shows the compatibility graph for $n=16$, $w=4$, $\lambda_a=1$ and
+$\lambda_c=2$, with an optimal OOC highlighted. It was made with
+[examples/highlight_ooc.py](examples/highlight_ooc.py).
+
+![Compatibility graph with 48 vertices on a circle, coloured by class. Four circled vertices, joined to each other by black lines, form the optimal code.](examples/graph_ooc.svg)
+
+- **Vertices.** Each of the 48 dots is a sequence that meets the
+  autocorrelation constraint. Its label gives the positions of its 1s: `0,1,3,12`
+  is the sequence `1101000000001000`.
+- **Colours.** Each colour is one multiplicative class. There are six classes of
+  eight sequences, and the legend names each by its representative.
+- **Grey lines.** A line joins two sequences whose cross-correlation is at most
+  $\lambda_c=2$, so both can be in the same code. There are 544 such pairs.
+- **Black circles and lines.** The four circled sequences are the codewords:
+  {0,1,3,12}, {0,2,3,7}, {0,2,6,13} and {0,3,10,14}. All six pairs of them are
+  joined, so they form a clique.
+
+The graph has no clique of five vertices, so no code with these parameters has
+more than four codewords. Other codes of the same size exist. For example,
+multiplying all four codewords by the same unit of $\mathbb Z_{16}$ gives another
+optimal code.
+
 ## Results reproduced from the paper
 
 | Quantity | Paper | This package |
 |---|---|---|
-| Classes of S_{16,4} | 69: 48×8, 15×4, 5×2, 1×1 | same |
-| Classes of S_{19,5} | 168×18, 4×9 | same |
-| S_{16,4} with λa ≤ 1 | 6 classes, 48 sequences | same |
-| S_{19,5} with λa ≤ 2 | 109 + 2 classes, 1980 sequences | same |
-| Optimal (16,4,1,2)-OOC | 4 codewords | 4 |
-| Optimal (19,5,2)-OOC | 4 codewords (Johnson bound) | 4 |
+| Classes of $S_{16,4}$ (count × size) | 69: 48×8, 15×4, 5×2, 1×1 | same |
+| Classes of $S_{19,5}$ (count × size) | 172: 168×18, 4×9 | same |
+| $S_{16,4}$ with $\lambda_a = 1$ | 6 classes, 48 sequences | same |
+| $S_{19,5}$ with $\lambda_a = 2$ | 109 + 2 classes, 1980 sequences | same |
+| Optimal $(16,4,1,2)$ OOC | 4 codewords | 4 |
+| Optimal $(19,5,2)$ OOC | 4 codewords (Johnson bound) | 4 |
 
 These and other checks are in the test suite (`pytest`).
 
