@@ -24,3 +24,5 @@ All notable changes to this project are documented in this file. The project use
   `construct_ooc`) using the multiplicative symmetry, the Johnson bound and an
   optional time limit, returning an `OOC` object that verifies itself.
 - Plots of the graph in `ooc.viz` (optional, needs matplotlib).
+
+[0.1.0]: https://github.com/mehdialem/ooc/releases/tag/v0.1.0
