@@ -38,20 +38,40 @@ candidate sequences into multiplicative classes.
 
 ## Installation
 
-Requires Python 3.11 or later.
+Requires Python 3.11 or later and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
 git clone https://github.com/mehdialem/ooc.git
 cd ooc
-pip install .                # or: pip install ".[plot]" for the plots
+uv venv                      # create a virtual environment in .venv
+```
+
+Activate the environment on Linux and macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+or on Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Then install the package:
+
+```bash
+uv pip install .             # or: uv pip install ".[plot]" for the plots
 ```
 
 For development (editable install with tests):
 
 ```bash
-pip install -e ".[test,plot]"
+uv pip install -e ".[test,plot]"
 pytest
 ```
+
+Without uv, the same `pip install` commands work in any Python environment.
 
 ## Quick start
 

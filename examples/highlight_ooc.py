@@ -5,7 +5,7 @@ by its multiplicative class. Two vertices are joined when their
 cross-correlation is at most lambda_c. The codewords of the OOC form a maximum
 clique: they are circled, and the edges between them are drawn in black.
 
-Needs matplotlib: pip install ".[plot]"
+Needs matplotlib: uv pip install ".[plot]"
 """
 
 import matplotlib.pyplot as plt
