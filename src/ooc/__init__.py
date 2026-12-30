@@ -32,6 +32,7 @@ from ooc.multiplicative import (
 from ooc.sequence_space import (
     SequenceSpace,
     binary_to_positions,
+    cyclic_representative,
     positions_to_binary,
 )
 
@@ -51,6 +52,7 @@ __all__ = [
     "autocorrelation",
     "binary_to_positions",
     "cross_correlation",
+    "cyclic_representative",
     "euler_phi",
     "johnson_bound",
     "max_autocorrelation",

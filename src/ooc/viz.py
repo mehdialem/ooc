@@ -96,8 +96,10 @@ def draw_graph(
         labels = g.num_vertices <= 60
     if labels:
         for (x, y), s in zip(pos, g.vertices):
-            ax.text(1.09 * x, 1.09 * y, ",".join(map(str, s)), fontsize=6,
-                    ha="center", va="center", rotation=0)
+            # Labels at the sides grow outwards, so they do not cover their vertex.
+            ha = "left" if x > 0.3 else "right" if x < -0.3 else "center"
+            ax.text(1.06 * x, 1.06 * y, ",".join(map(str, s)), fontsize=6,
+                    ha=ha, va="center", rotation=0)
 
     if len(p.classes) <= 20:
         handles = [

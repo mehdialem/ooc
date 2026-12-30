@@ -14,6 +14,11 @@ All notable changes to this project are documented in this file. The project use
 - Periodic auto- and cross-correlation functions, and
   `MultiplicativePartition.filter_autocorrelation`, which tests only class
   representatives (Theorem 3).
+- `MultiplicativePartition.remove_cyclic_shifts`, which keeps one cyclic shift
+  of each codeword and merges the classes accordingly. This makes the
+  cross-correlation table smaller and the clique search faster, without changing
+  the size of the optimal code for $\lambda_c < w$. `cyclic_representative` gives
+  the shift that is kept.
 - `CrossCorrelationTable`: the maximum cross-correlation of every pair of
   sequences, computing only the values that Theorems 4 and 5 make necessary.
   Vectorised with numpy, with a bit-mask kernel for $n \leq 64$.
@@ -23,6 +28,7 @@ All notable changes to this project are documented in this file. The project use
 - Exact maximum clique search (`find_optimal_ooc`, `search_ooc`,
   `construct_ooc`) using the multiplicative symmetry, the Johnson bound and an
   optional time limit, returning an `OOC` object that verifies itself.
+  `construct_ooc` runs the whole pipeline, including the removal of cyclic shifts.
 - Plots of the graph in `ooc.viz` (optional, needs matplotlib).
 
 [0.1.0]: https://github.com/mehdialem/ooc/releases/tag/v0.1.0

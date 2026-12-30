@@ -7,7 +7,7 @@ Solver: exact branch and bound with greedy colouring bounds (Tomita's MCQ /
 MCS family), with vertex sets stored as Python ints used as bit sets. Vertices
 are renumbered by decreasing degree so the colouring gives tight bounds.
 
-Two speedups specific to this graph:
+Three speedups specific to this graph:
 
 * Symmetry. Multiplying every sequence by the same unit k keeps all
   cross-correlations (Theorems 4 and 5), so it is an automorphism of the graph
@@ -17,6 +17,11 @@ Two speedups specific to this graph:
   representative X_i and lies in classes C_i, C_{i+1}, ... So the search only
   starts from the class representatives X_i, each restricted to neighbours in
   classes >= i, instead of from every vertex.
+* One shift per codeword. The cyclic shifts of a sequence have the same
+  neighbours and are never joined to each other (for lambda_c < w), so the
+  search would repeat the same work for each. construct_ooc keeps one shift
+  only, with MultiplicativePartition.remove_cyclic_shifts. The symmetry above
+  still holds, with the merged classes.
 * Early stop. Once a clique reaches the Johnson bound J(n, w, max(lambda_a,
   lambda_c)), no larger OOC exists and the search stops.
 """
@@ -326,8 +331,8 @@ def construct_ooc(
     lambda_c: int | None = None,
     time_limit: float | None = None,
 ) -> OOC:
-    """Whole pipeline: partition, autocorrelation filter, cross-correlation table
-    and maximum clique search. lambda_c defaults to lambda_a.
+    """Whole pipeline: partition, autocorrelation filter, removal of cyclic shifts,
+    cross-correlation table and maximum clique search. lambda_c defaults to lambda_a.
 
     time_limit (seconds) bounds the clique search; if it is reached the best
     code found so far is returned with proven_optimal=False.
@@ -339,5 +344,5 @@ def construct_ooc(
     from ooc.multiplicative import MultiplicativePartition
 
     lambda_c = lambda_a if lambda_c is None else lambda_c
-    p = MultiplicativePartition(n, w).filter_autocorrelation(lambda_a)
+    p = MultiplicativePartition(n, w).filter_autocorrelation(lambda_a).remove_cyclic_shifts()
     return search_ooc(CrossCorrelationTable(p), lambda_c, time_limit=time_limit)

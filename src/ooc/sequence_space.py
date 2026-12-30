@@ -49,6 +49,20 @@ def binary_to_positions(x: Sequence[int]) -> Positions:
     return tuple(i for i, b in enumerate(x) if b)
 
 
+def cyclic_representative(positions: Sequence[int], n: int) -> Positions:
+    """The lexicographically smallest cyclic shift that has a 1 at position 0.
+
+    Two sequences in S_{n,w} are cyclic shifts of each other, i.e. the same
+    OOC codeword, exactly when they have the same cyclic representative.
+
+    >>> [cyclic_representative(x, 7) for x in [(0, 1, 3), (0, 2, 6), (0, 4, 5)]]
+    [(0, 1, 3), (0, 1, 3), (0, 1, 3)]
+    """
+    return min(
+        (tuple(sorted((x - s) % n for x in positions)) for s in positions), default=()
+    )
+
+
 class SequenceSpace:
     """The set S_{n,w}, enumerated in lexicographic order of its position tuples.
 

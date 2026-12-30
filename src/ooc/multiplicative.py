@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from math import comb, gcd
 
 from ooc.correlation import max_autocorrelation
-from ooc.sequence_space import Positions, SequenceSpace
+from ooc.sequence_space import Positions, SequenceSpace, cyclic_representative
 
 
 def units(n: int) -> list[int]:
@@ -74,6 +74,9 @@ class MultiplicativeClass:
     multipliers: for each member Y, the smallest k in Z_n^* with
         Y = k * representative. Theorems 4 and 5 use these multipliers to
         reduce cross-correlations to ones involving the representative.
+
+    After MultiplicativePartition.remove_cyclic_shifts, sequences stand for
+    codewords, and k * X means the cyclic representative of kX throughout.
     """
 
     n: int
@@ -152,6 +155,8 @@ class MultiplicativePartition:
         self.description = description
         # Autocorrelation threshold applied by filter_autocorrelation, if any.
         self.lambda_a: int | None = None
+        # True when only one cyclic shift of each codeword is kept.
+        self.cyclic_shifts_removed = False
         self._class_index = {
             y: i for i, c in enumerate(classes) for y in c.members
         }
@@ -162,6 +167,8 @@ class MultiplicativePartition:
         """A partition of the same space that keeps only the given classes."""
         sub = object.__new__(MultiplicativePartition)
         sub._init(self.space, self.group, classes, description)
+        sub.lambda_a = self.lambda_a
+        sub.cyclic_shifts_removed = self.cyclic_shifts_removed
         return sub
 
     def filter_autocorrelation(self, lambda_a: int) -> MultiplicativePartition:
@@ -187,6 +194,51 @@ class MultiplicativePartition:
         prefix = f"{self.description}, " if self.description else ""
         sub = self._restricted(kept, f"{prefix}lambda_a<={lambda_a}")
         sub.lambda_a = lambda_a if self.lambda_a is None else min(lambda_a, self.lambda_a)
+        return sub
+
+    def remove_cyclic_shifts(self) -> MultiplicativePartition:
+        """Keep one cyclic shift of each codeword, and merge the classes accordingly.
+
+        S_{n,w} holds up to w cyclic shifts of each codeword, usually in
+        different classes. They have the same autocorrelation maximum and the
+        same maximum cross-correlation with every sequence, so one of them,
+        the cyclic representative, is enough for OOC design.
+
+        A unit k maps the shifts of X onto the shifts of kX, so Z_n^* also acts
+        on codewords, by X -> cyclic_representative(kX). The classes of the
+        result are the orbits of this action. Each one replaces all the
+        classes that contain a shift of its members.
+
+        Use it after filter_autocorrelation, when fewer sequences are left.
+
+        >>> p = MultiplicativePartition(7, 3).remove_cyclic_shifts()
+        >>> [c.members for c in p]
+        [((0, 1, 2), (0, 1, 4), (0, 2, 4)), ((0, 1, 3), (0, 1, 5))]
+        """
+        if self.cyclic_shifts_removed:
+            return self
+        classes: list[MultiplicativeClass] = []
+        seen: set[Positions] = set()
+        # Classes come in the order of their smallest members, so the first
+        # one met in each merged class holds the smallest member of them all,
+        # which is therefore its own cyclic representative.
+        for c in self.classes:
+            x = c.representative
+            if cyclic_representative(x, self.n) in seen:
+                continue
+            multipliers: dict[Positions, int] = {}
+            stab = []
+            for k in self.group:
+                y = cyclic_representative(act(k, x, self.n), self.n)
+                multipliers.setdefault(y, k)
+                if y == x:
+                    stab.append(k)
+            members = tuple(sorted(multipliers))
+            classes.append(MultiplicativeClass(self.n, x, members, tuple(stab), multipliers))
+            seen.update(members)
+        prefix = f"{self.description}, " if self.description else ""
+        sub = self._restricted(classes, f"{prefix}one shift per codeword")
+        sub.cyclic_shifts_removed = True
         return sub
 
     @property

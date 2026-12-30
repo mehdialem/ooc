@@ -29,6 +29,10 @@ Only part of R is computed:
   kX and k^{-1}X share one computation. For a complete class this roughly
   halves the paper's |C_i| - 1 (Table IV).
 
+All of this also holds after MultiplicativePartition.remove_cyclic_shifts,
+where kV stands for the kept cyclic shift of kV: M does not change when either
+sequence is shifted.
+
 Implementation: numpy arrays throughout. Sequences are numbered class by
 class; perm[u, g] is the number of k_u * sequence g for the u-th unit k_u, and
 the correlations of one representative against many sequences are computed
@@ -42,8 +46,8 @@ from math import comb
 
 import numpy as np
 
-from ooc.multiplicative import MultiplicativePartition
-from ooc.sequence_space import Positions
+from ooc.multiplicative import MultiplicativePartition, act
+from ooc.sequence_space import Positions, cyclic_representative
 
 
 def _masks(pos: np.ndarray) -> np.ndarray:
@@ -118,7 +122,7 @@ class CrossCorrelationTable:
         # perm[u, g] = index of units[u] * sequence g.
         pos = np.array(self.sequences, dtype=np.int64).reshape(size, w)
         self._pos = pos
-        self._perm = self._permutations(pos, units, n)
+        self._perm = self._permutations(pos, units, n, partition.cyclic_shifts_removed)
 
         # R[i, g] = M(X_i, sequence g).
         masks = _masks(pos) if n <= 64 else None
@@ -159,8 +163,14 @@ class CrossCorrelationTable:
         self.num_computed = int(computed.sum())
 
     @staticmethod
-    def _permutations(pos: np.ndarray, units: list[int], n: int) -> np.ndarray:
-        """perm[u, g] = index of units[u] * sequence g, found through a sorted code array."""
+    def _permutations(
+        pos: np.ndarray, units: list[int], n: int, up_to_shift: bool = False
+    ) -> np.ndarray:
+        """perm[u, g] = index of units[u] * sequence g, found through a sorted code array.
+
+        With up_to_shift, pos holds cyclic representatives, and the index is
+        that of the cyclic representative of units[u] * sequence g.
+        """
         size, w = pos.shape
         if size == 0:
             return np.zeros((len(units), 0), dtype=np.int64)
@@ -171,18 +181,34 @@ class CrossCorrelationTable:
             def encode(p: np.ndarray) -> np.ndarray:
                 return np.sort(p, axis=1) @ weights
 
+            def encode_image(p: np.ndarray) -> np.ndarray:
+                if not up_to_shift:
+                    return encode(p)
+                # Codes sort like the position tuples, so the smallest code
+                # over the shifts is that of the cyclic representative.
+                code = encode((p - p[:, :1]) % n)
+                for s in range(1, w):
+                    np.minimum(code, encode((p - p[:, s:s + 1]) % n), out=code)
+                return code
+
             codes = encode(pos)
             order = np.argsort(codes)
             sorted_codes = codes[order]
             perm = np.empty((len(units), size), dtype=np.int64)
             for u, k in enumerate(units):
-                img = encode((pos * k) % n)
+                img = encode_image((pos * k) % n)
                 perm[u] = order[np.searchsorted(sorted_codes, img)]
             return perm
         # Fallback for very long sequences: dictionary lookup.
-        index = {tuple(row): g for g, row in enumerate(pos.tolist())}
+        rows = pos.tolist()
+        index = {tuple(row): g for g, row in enumerate(rows)}
+
+        def image(k: int, row: list[int]) -> Positions:
+            y = act(k, row, n)
+            return cyclic_representative(y, n) if up_to_shift else y
+
         return np.array(
-            [[index[tuple(sorted((x * k) % n for x in row))] for row in pos.tolist()] for k in units],
+            [[index[image(k, row)] for row in rows] for k in units],
             dtype=np.int64,
         )
 

@@ -1,7 +1,7 @@
 """Construct an (n, w, lambda_a, lambda_c) optical orthogonal code in one call.
 
-Runs the whole pipeline (partition, autocorrelation filter, cross-correlation
-table, maximum clique search) and prints the resulting code.
+Runs the whole pipeline (partition, autocorrelation filter, removal of cyclic
+shifts, cross-correlation table, maximum clique search) and prints the resulting code.
 
 Usage:
     python examples/construct_ooc.py N W LAMBDA_A LAMBDA_C [--time-limit SECONDS] [--binary]
