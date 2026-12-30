@@ -1,10 +1,10 @@
 """Plots of the compatibility graph (needs matplotlib).
 
-draw_graph: node-link drawing on a circle, vertices grouped and coloured by
+draw_graph: node-link drawing on a circle, vertices grouped and colored by
     multiplicative class. Readable up to about a hundred vertices.
 draw_adjacency: the adjacency matrix as an image, rows and columns grouped by
     class, with class boundaries marked. Works for thousands of vertices.
-draw_class_matrix: one cell per pair of classes, coloured by the share of
+draw_class_matrix: one cell per pair of classes, colored by the share of
     compatible sequence pairs between them. The clearest view of large graphs.
 
 Both can highlight a set of codewords, e.g. a clique found later.
@@ -55,9 +55,9 @@ def draw_graph(
     labels: bool | None = None,
     ax=None,
 ):
-    """Draw the graph on a circle, grouped and coloured by multiplicative class.
+    """Draw the graph on a circle, grouped and colored by multiplicative class.
 
-    highlight: sequences to emphasise (e.g. the codewords of an OOC); their
+    highlight: sequences to emphasize (e.g. the codewords of an OOC); their
         mutual edges are drawn in black.
     labels: write each vertex's positions next to it. Default: only when the
         graph has at most 60 vertices.

@@ -3,9 +3,9 @@
 Alem-Karladani & Salehi (2010), Section IV: an optimal (n, w, lambda_a,
 lambda_c)-OOC is a maximum clique of the compatibility graph.
 
-Solver: exact branch and bound with greedy colouring bounds (Tomita's MCQ /
+Solver: exact branch and bound with greedy coloring bounds (Tomita's MCQ /
 MCS family), with vertex sets stored as Python ints used as bit sets. Vertices
-are renumbered by decreasing degree so the colouring gives tight bounds.
+are renumbered by decreasing degree so the coloring gives tight bounds.
 
 Three speedups specific to this graph:
 
@@ -15,10 +15,10 @@ Three speedups specific to this graph:
   lowest-numbered class it meets and U = a*X_i a member of it. Multiplying the
   clique by a^{-1} gives a clique of the same size that contains the
   representative X_i and lies in classes C_i, C_{i+1}, ... So the search only
-  starts from the class representatives X_i, each restricted to neighbours in
+  starts from the class representatives X_i, each restricted to neighbors in
   classes >= i, instead of from every vertex.
 * One shift per codeword. The cyclic shifts of a sequence have the same
-  neighbours and are never joined to each other (for lambda_c < w), so the
+  neighbors and are never joined to each other (for lambda_c < w), so the
   search would repeat the same work for each. construct_ooc keeps one shift
   only, with MultiplicativePartition.remove_cyclic_shifts. The symmetry above
   still holds, with the merged classes.
@@ -61,7 +61,7 @@ class _CliqueSearch:
         deadline: float | None = None,
     ) -> None:
         self.adj = adjacency
-        self.nonadj = [~a for a in adjacency]  # bit v is set: v is not its own neighbour
+        self.nonadj = [~a for a in adjacency]  # bit v is set: v is not its own neighbor
         self.best_size = best_size
         self.best: list[int] | None = None  # set when a clique > initial best_size is found
         self.upper = upper
@@ -69,11 +69,11 @@ class _CliqueSearch:
         self.nodes = 0
 
     def _color(self, p: int, kmin: int) -> tuple[list[int], list[int]]:
-        """Greedy sequential colouring of the vertex set p.
+        """Greedy sequential coloring of the vertex set p.
 
-        Returns the vertices whose colour exceeds kmin, in colour order, with
-        their colour numbers. A clique inside p using only vertices up to
-        position m has at most color[m] vertices; vertices with colour <= kmin
+        Returns the vertices whose color exceeds kmin, in color order, with
+        their color numbers. A clique inside p using only vertices up to
+        position m has at most color[m] vertices; vertices with color <= kmin
         cannot lead to a larger clique, so they are not returned (they stay
         in p for the subproblems).
         """
@@ -252,9 +252,9 @@ def search_ooc(
     Works from the cross-correlation table directly, so the full
     CompatibilityGraph does not have to be built. Uses the multiplicative symmetry (see the module docstring): for each
     class representative X_i the search runs on the subgraph induced by its
-    neighbours in classes >= i. That subgraph is built straight from the
+    neighbors in classes >= i. That subgraph is built straight from the
     cross-correlation table and renumbered by degree, so the bit sets are
-    only as long as the neighbourhood.
+    only as long as the neighborhood.
 
     use_johnson_bound: stop as soon as the Johnson bound is reached.
     time_limit: seconds; when reached, the best code found so far is returned
@@ -274,7 +274,7 @@ def search_ooc(
     R, perm, cls, inv_mult, rep = table._R, table._perm, table._cls, table._inv_mult, table._rep
     num_classes = len(p.classes)
 
-    # Candidates of each start: neighbours of X_i in classes >= i.
+    # Candidates of each start: neighbors of X_i in classes >= i.
     cands = []
     for i in range(num_classes):
         r = rep[i]
@@ -286,7 +286,7 @@ def search_ooc(
     best: list[int] = [int(rep[0])] if num_classes else []
     nodes = 0
     proven = True
-    # Large neighbourhoods first: they are the most likely to hold big cliques.
+    # Large neighborhoods first: they are the most likely to hold big cliques.
     try:
         if upper is not None and len(best) >= upper:
             raise _Done

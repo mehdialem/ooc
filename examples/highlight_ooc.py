@@ -1,6 +1,6 @@
 """Show the compatibility graph of the paper's (16, 4, 1, 2)-OOC with the optimal code highlighted.
 
-Each vertex is a sequence that meets the autocorrelation constraint, coloured
+Each vertex is a sequence that meets the autocorrelation constraint, colored
 by its multiplicative class. Only one cyclic shift of each sequence is kept, so
 every vertex is a different candidate codeword. Two vertices are joined when
 their cross-correlation is at most lambda_c. The codewords of the OOC form a

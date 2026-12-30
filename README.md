@@ -196,15 +196,15 @@ near the top of the script to choose the graph.
 The figure shows the compatibility graph for $n=16$, $w=4$, $\lambda_a=1$ and
 $\lambda_c=2$ after removing cyclic shifts, with an optimal OOC highlighted.
 
-![Compatibility graph with 12 vertices on a circle, coloured by class. Four circled vertices, joined to each other by black lines, form the optimal code.](examples/graph_ooc_16_4_1_2.svg)
+![Compatibility graph with 12 vertices on a circle, colored by class. Four circled vertices, joined to each other by black lines, form the optimal code.](examples/graph_ooc_16_4_1_2.svg)
 
 - **Vertices.** Each of the 12 dots is a sequence that meets the
   autocorrelation constraint, with one cyclic shift kept per sequence. Its label
   gives the positions of its 1s: `0,1,3,12` is the sequence `1101000000001000`.
-- **Colours.** Each colour is one multiplicative class. Removing the shifts
+- **Colors.** Each color is one multiplicative class. Removing the shifts
   merges the six original classes into two, with eight and four sequences. The
   legend names each by its representative.
-- **Grey lines.** A line joins two sequences whose cross-correlation is at most
+- **Gray lines.** A line joins two sequences whose cross-correlation is at most
   $\lambda_c=2$, so both can be in the same code. There are 34 such pairs.
 - **Black circles and lines.** The four circled sequences are the codewords:
   {0,1,3,7}, {0,1,4,11}, {0,1,6,13} and {0,1,10,14}. All six pairs of them are
@@ -220,12 +220,12 @@ kept shift, gives another optimal code.
 This graph, for $n=19$, $w=5$ and $\lambda_a=\lambda_c=2$, is much larger. It is
 drawn the same way, but without labels and legend.
 
-![Compatibility graph with 396 vertices on a circle, coloured by class, and a dense web of 4320 grey lines. Four circled vertices, joined to each other by black lines, form the optimal code.](examples/graph_ooc_19_5_2_2.svg)
+![Compatibility graph with 396 vertices on a circle, colored by class, and a dense web of 4320 gray lines. Four circled vertices, joined to each other by black lines, form the optimal code.](examples/graph_ooc_19_5_2_2.svg)
 
 - **Vertices.** Removing the cyclic shifts leaves 396 of the 1980 sequences that
   meet the autocorrelation constraint, and merges their 111 classes into 23: 21
-  classes of 18 sequences and two of 9. Some colours are used for two classes.
-- **Grey lines.** There are 4320 compatible pairs, about 5.5% of all pairs.
+  classes of 18 sequences and two of 9. Some colors are used for two classes.
+- **Gray lines.** There are 4320 compatible pairs, about 5.5% of all pairs.
 - **Black circles and lines.** The codewords are {0,1,2,5,7}, {0,1,3,9,14},
   {0,1,8,10,12} and {0,3,6,10,15}. All six pairs of them are joined.
 
@@ -281,6 +281,11 @@ The project follows [Semantic Versioning](https://semver.org/). The version
 is set in `pyproject.toml` and is available as `ooc.__version__`. Each
 release is tagged `vX.Y.Z` in git, and the changes are listed in
 [CHANGELOG.md](CHANGELOG.md).
+
+## Acknowledgments
+
+This repository was prepared with help from [Claude](https://claude.com/claude-code),
+Anthropic's AI assistant.
 
 ## License
 

@@ -36,7 +36,7 @@ sequence is shifted.
 Implementation: numpy arrays throughout. Sequences are numbered class by
 class; perm[u, g] is the number of k_u * sequence g for the u-th unit k_u, and
 the correlations of one representative against many sequences are computed
-in one vectorised step.
+in one vectorized step.
 """
 
 from __future__ import annotations

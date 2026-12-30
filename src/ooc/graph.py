@@ -25,7 +25,7 @@ from ooc.sequence_space import Positions
 class CompatibilityGraph:
     """Graph on the sequences of a CrossCorrelationTable, with an edge when M(U, V) <= lambda_c.
 
-    Vertex g is table.sequences[g]. Each vertex's neighbours are stored as a
+    Vertex g is table.sequences[g]. Each vertex's neighbors are stored as a
     Python int used as a bit set (bit h set when g and h are joined), which
     keeps the graph small and makes clique search fast.
 

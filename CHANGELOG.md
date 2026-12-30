@@ -21,7 +21,7 @@ All notable changes to this project are documented in this file. The project use
   the shift that is kept.
 - `CrossCorrelationTable`: the maximum cross-correlation of every pair of
   sequences, computing only the values that Theorems 4 and 5 make necessary.
-  Vectorised with numpy, with a bit-mask kernel for $n \leq 64$.
+  Vectorized with numpy, with a bit-mask kernel for $n \leq 64$.
 - `CompatibilityGraph`: graph of sequences joined when their cross-correlation
   is at most $\lambda_c$.
 - `johnson_bound`, using $\max(\lambda_a, \lambda_c)$ when they differ.
