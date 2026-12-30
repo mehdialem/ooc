@@ -1,5 +1,10 @@
 # OOC: Optical Orthogonal Codes by Multiplicative Partitioning
 
+[![Tests](https://github.com/mehdialem/ooc/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/mehdialem/ooc/actions/workflows/tests.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2FTIT.2010.2054570-blue.svg)](https://doi.org/10.1109/TIT.2010.2054570)
+
 A Python implementation of the method in
 
 > M. M. Alem-Karladani and J. A. Salehi, "Spectral Classification and
