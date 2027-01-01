@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file. The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0]
+## [0.1.0] - 2027-01-01
 
 - Initial release.
 - `SequenceSpace`: the reference set $S_{n,w}$ of (0,1)-sequences of length $n$,
